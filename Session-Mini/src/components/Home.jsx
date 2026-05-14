@@ -17,29 +17,19 @@ function Home() {
                 <span>Ball</span>
             </Link>
 
-            <Link to="/balling" className={styles.gameButton}>
-                <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
+            <Link to="/SoundBtn" className={styles.gameButton}>
+                <img src="/images/SoundBtn.png" alt="SoundBtn" />
+                <span>SoundBtn</span>
             </Link>
             
-            <Link to="/balling" className={styles.gameButton}>
-                <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
+            <Link to="/Pocket" className={styles.gameButton}>
+                <img src="/images/pocket.png" alt="Pocketball" />
+                <span>Pocketmon</span>
             </Link>
             
-            <Link to="/balling" className={styles.gameButton}>
-                <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
-            </Link>
-            
-            <Link to="/balling" className={styles.gameButton}>
-                <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
-            </Link>
-            
-            <Link to="/balling" className={styles.gameButton}>
-                <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
+            <Link to="/Compatibility" className={styles.gameButton}>
+                <img src="/images/Compatibility.png" alt="Compatibility" />
+                <span>Compatibility</span>
             </Link>
         </div>
     </nav>
