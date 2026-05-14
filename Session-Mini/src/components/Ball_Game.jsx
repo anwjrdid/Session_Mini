@@ -9,6 +9,15 @@ const Ball_Game = () => {
 
   const ballsRef = useRef([]);
   const particlesRef = useRef([]);
+  const soundsRef = useRef([
+    new Audio('sound/op_1.mp3'),
+    new Audio('sound/eeeey.mp3'),
+    new Audio('sound/inganyeojja.mp3'),
+    new Audio('sound/obba-dalrinda.mp3'),
+  ]);
+  soundsRef.current.forEach(sound => {
+    sound.volume = 0.2;
+});
 
   class Ball {
     constructor(x, y, radius, color) {
@@ -96,6 +105,14 @@ const Ball_Game = () => {
     const dist = Math.sqrt(dx * dx + dy * dy);
 
     if (dist < b1.radius + b2.radius) {
+      const randomSound =
+        soundsRef.current[
+          Math.floor(Math.random() * soundsRef.current.length)
+        ];
+
+      randomSound.currentTime = 0;
+      randomSound.play();
+      
       const angle = Math.atan2(dy, dx);
       const overlap = b1.radius + b2.radius - dist;
 

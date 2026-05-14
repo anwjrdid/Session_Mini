@@ -16,11 +16,6 @@ function Home() {
                 <img src="/images/ball.png" alt="ball" />
                 <span>Ball</span>
             </Link>
-
-            <Link to="/SoundBtn" className={styles.gameButton}>
-                <img src="/images/SoundBtn.png" alt="SoundBtn" />
-                <span>SoundBtn</span>
-            </Link>
             
             <Link to="/Pocket" className={styles.gameButton}>
                 <img src="/images/pocket.png" alt="Pocketball" />
