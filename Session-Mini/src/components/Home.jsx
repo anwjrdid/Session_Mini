@@ -17,9 +17,9 @@ function Home() {
                 <span>Ball</span>
             </Link>
 
-            <Link to="/balling" className={styles.gameButton}>
+            <Link to="/throw" className={styles.gameButton}>
                 <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
+                <span>Throw</span>
             </Link>
             
             <Link to="/balling" className={styles.gameButton}>
