@@ -247,3 +247,77 @@ body {
     height: 100%;
 }
 /* ********************************************* */
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 1. 눈 한 쌍만 정렬하는 컨테이너 (정중앙 배치) */
+.eyesContainer {
+    position: absolute;
+    top: 45%;            /* 마우스 공간 확보를 위해 살짝 위로 조절 */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 150px;          /* 눈 사이의 간격 (적당하게 조절) */
+    z-index: 10;
+}
+
+/* 타원형 흰자 (공통) */
+.eye {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 검은 원 1 (큰 눈동자) */
+.pupilLarge {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background-color: black;
+    border-radius: 50%;
+    bottom: 15px;
+    left: 16px;
+}
+
+/* 2. 마우스 상자를 독립적으로 배치하는 컨테이너 */
+.mouseContainer {
+    position: absolute;
+    /* .eyesContainer 내부에 배치되어 있으므로 absolute로 띄워서 눈 아래쪽에 고정 */
+    top: 220%;          
+    left: 50%;
+    transform: translateX(-50%); 
+    z-index: 10;
+}
+
+.mouse {
+    position: relative;
+    width: 250px;
+    height:70px;
+    background-color: rgb(227, 134, 21);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    transition: height 1s ease-in-out, border-radius 1s ease-in-out;
+}
+
+.mouse:hover {
+    height: 100px;       
+    border-radius: 50%;
+}
+
+/* Nature 통나무 배경용 캔버스 */
+.logCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}

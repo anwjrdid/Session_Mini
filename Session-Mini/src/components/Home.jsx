@@ -14,17 +14,12 @@ function Home() {
         <div className={styles.grid}>
             <Link to="/balling" className={styles.gameButton}>
                 <img src="/images/ball.png" alt="ball" />
-                <span>Ball</span>
+                <span>SoundBall</span>
             </Link>
-            
-            <Link to="/Pocket" className={styles.gameButton}>
-                <img src="/images/pocket.png" alt="Pocketball" />
-                <span>Pocketmon</span>
-            </Link>
-            
-            <Link to="/Compatibility" className={styles.gameButton}>
-                <img src="/images/Compatibility.png" alt="Compatibility" />
-                <span>Compatibility</span>
+
+            <Link to="/Nature" className={styles.gameButton}>
+                <img src="/images/Nature.png" alt="Nature" />
+                <span>Nature</span>
             </Link>
         </div>
     </nav>
