@@ -1,0 +1,737 @@
+/* ========================================== */
+/* 1. 전체 공통 초기화 및 기본 스타일          */
+/* ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090504;
+    overflow-x: hidden;
+    font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================== */
+/* 2. 로그인 진입 화면 (동물의 숲 / 도트 감성)  */
+/* ========================================== */
+.loginContainer {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a7f3d0 0%, #bae6fd 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.loginBox {
+    background: #fffbef;
+    padding: 40px;
+    border: 8px solid #fef08a;
+    border-radius: 32px;
+    text-align: center;
+    box-shadow: 0 10px 0px #fde047;
+    width: 100%;
+    max-width: 450px;
+}
+
+.gameTitle {
+    font-size: 28px;
+    font-weight: 900;
+    color: #16a34a;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #bbf7d0;
+}
+
+.loginBox p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.loginBox input {
+    width: 100%;
+    padding: 14px;
+    border: 3px solid #e5e7eb;
+    border-radius: 16px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    outline: none;
+    background-color: white;
+}
+
+.loginBox button {
+    width: 100%;
+    padding: 14px;
+    background: #fef08a;
+    border: 3px solid #ca8a04;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #854d0e;
+    cursor: pointer;
+    box-shadow: 0 4px 0px #ca8a04;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.loginBox button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* ========================================== */
+/* 3. 2D 아일랜드 도트 맵 로비 (메인 화면)     */
+/* ========================================== */
+.lobbyContainer {
+    width: 100%;
+    height: 100vh;
+    background: #93c5fd; /* 바다 배경 */
+    position: relative;
+    overflow: hidden;
+}
+
+.topProfileBar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 30;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.schoolTag {
+    font-weight: 900;
+    color: #1e3a8a;
+    font-size: 18px;
+}
+
+.statBadges {
+    display: flex;
+    gap: 20px;
+    color: #374151;
+    font-size: 15px;
+}
+
+.islandMap {
+    position: absolute;
+    top: 110px;
+    left: 50%; /* 🎯 수정 포인트: 우측에 보드 놓을 자리를 위해 왼쪽으로 살짝 밀어줌 */
+    transform: translateX(-50%);
+    width: 1200px; /* 섬 가로길이 조절 */
+    height: 600px;
+    background: #86efac; /* 초록 잔디 박스 */
+    border: 12px solid #65a30d;
+    border-radius: 80px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.1), 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.mapObject {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+/* 🎯 수정 완료: 초록 상자를 완전히 벗어나 화면 오른쪽에 독립 정렬되는 클래스 */
+/* .independentRankBoard {
+    position: absolute;
+    top: 220px; /* 프로필 바 아래 적당한 위치
+    right: 50px; /* 화면 오른쪽 끝에서 50px 좌측으로 인덴트 (빨간 원 자리)
+    z-index: 25;
+} */
+
+/* .podium {
+    background: #fef08a;
+    padding: 14px 28px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #854d0e;
+    border: 4px solid #eab308;
+    white-space: nowrap;
+    box-shadow: 0 8px 0 #ca8a04;
+    font-size: 16px;
+    animation: boardFloat 2s infinite alternate ease-in-out; /* 바다 위에 떠 있는 느낌의 부드러운 흔들림 효과
+} */
+
+@keyframes boardFloat {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+}
+
+.interactiveBuilding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.interactiveBuilding:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.buildingIcon {
+    font-size: 120px;
+    filter: drop-shadow(0 6px 0 rgba(0,0,0,0.15));
+}
+
+.buildingName {
+    background: white;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 5px;
+    border: 2px solid #4b5563;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 #4b5563;
+}
+
+.wanderingCharacter {
+    position: absolute;
+    font-size: 80px;
+    z-index: 5;
+    animation: walkAround 15s infinite linear;
+}
+
+@keyframes walkAround {
+    0% { top: 20%; left: 15%; }
+    25% { top: 45%; left: 75%; }
+    50% { top: 60%; left: 25%; }
+    80% { top: 25%; left: 70%; }
+    90% { top: 80%; left: 50%; }
+    100% { top: 20%; left: 15%; }
+}
+
+/* ========================================== */
+/* 4. 팝업 모달 메커니즘                        */
+/* ========================================== */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modalWindow {
+    background: rgba(255, 255, 255, 0.98);
+    width: 90%;
+    max-width: 950px;
+    height: 85vh;
+    border-radius: 28px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    border: 4px solid #cbd5e1;
+}
+
+.modalCloseBtn {
+    align-self: flex-start;
+    padding: 10px 20px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 0 #b91c1c;
+    transition: transform 0.1s;
+}
+
+.modalCloseBtn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b91c1c;
+}
+
+.modalContent {
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+}
+
+/* 타이핑 게임 (Last Commit) 내부 스타일 */
+.typingGameWindow {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.typingStats {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.codeDisplay {
+    background: #1e1e1e;
+    color: #7ec699;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: left;
+    font-family: 'Fira Code', monospace;
+    font-size: 24px;
+    margin: 20px 0;
+    box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
+    border: 2px solid #334155;
+}
+
+.typingInputBox {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    border-radius: 14px;
+    border: 3px solid #3b82f6;
+    outline: none;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 0 #2563eb;
+}
+
+/* ========================================== */
+/* 5. 캘시퍼 인게임 핵심 구역                  */
+/* ========================================== */
+.innerGamePanel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.calciferGridInner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    height: 100%;
+    gap: 25px;
+}
+
+.logCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* 마우스 아이템 팔로워 */
+.mouseFollower {
+    font-size: 55px;
+    z-index: 999;
+    pointer-events: none;
+    position: fixed;
+    animation: itemFloat 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes itemFloat {
+    0% { transform: translate(-50%, -50%) translateY(0px); }
+    100% { transform: translate(-50%, -50%) translateY(-8px); }
+}
+
+/* 왼쪽: 아궁이 구역 */
+.fireplaceArea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1c1917 0%, #0c0a09 100%);
+    border-radius: 20px;
+    padding: 20px;
+    border: 2px solid #292524;
+}
+
+.fireplaceHearthOpen {
+    position: relative;
+    width: 260px;
+    background: #090504;
+    border: 18px solid #292524;
+    border-bottom: 24px solid #1c1917;
+    border-radius: 50% 50% 25px 25px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calciferFireVideo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    mix-blend-mode: screen; 
+}
+
+.calciferFaceOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.calciferEyes {
+    display: flex;
+    gap: 22px;
+    margin-top: 20px;
+    animation: faceBob 1.2s infinite alternate ease-in-out;
+}
+
+.calciferEyeAnime {
+    width: 28px;
+    height: 28px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.calciferInnerPupil {
+    width: 10px;
+    height: 10px;
+    background: #000000;
+    border-radius: 50%;
+    position: absolute;
+    top: 30%;
+    left: 30%;
+}
+
+.calciferMouthAnime {
+    width: 32px;
+    height: 14px;
+    background: #7f1d1d;
+    border-radius: 0 0 16px 16px;
+    border: 3px solid #fca5a5;
+    margin-top: 15px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+    animation: faceBob 1.2s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes faceBob {
+    0% { transform: translateY(0px) scaleY(0.96); }
+    100% { transform: translateY(-3px) scaleY(1.04); }
+}
+
+/* 요리 오버레이 */
+.cookingPanOverlayDown {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.placedPanImgDown {
+    width: 120px !important;
+    height: 120px !important;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.7));
+}
+
+.smokeEffectDown {
+    position: absolute;
+    top: -24px;
+    font-size: 12px;
+    color: #fdba74;
+    font-weight: bold;
+    white-space: nowrap;
+    background: rgba(0,0,0,0.85);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #f97316;
+}
+
+.foodDoneDown {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background: #16a34a;
+    border: 2px solid #4ade80;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    pointer-events: auto;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.levelIndicator {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #ca8a04;
+    background: rgba(254, 240, 138, 0.1);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+/* 오른쪽: 인벤토리 프리팹 보관창고 */
+.inventoryArea {
+    background: #141110;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    border: 2px solid #1c1917;
+}
+
+.prefabCardClick {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #1c1917;
+    border: 2px solid #292524;
+    padding: 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.prefabCardClick:hover {
+    border-color: #f97316;
+    background: #221e1c;
+    transform: translateY(-2px);
+}
+
+.prefabCardClick h3 {
+    color: #f1f5f9;
+    font-size: 16px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.prefabCardClick p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.prefabIcon {
+    font-size: 36px;
+    background: #090504;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.selectedCard {
+    background: #2e1a12 !important;
+    border-color: #ea580c !important;
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.25);
+}
+
+/* ========================================== */
+/* 6. Throwing Card mini game                 */
+/* ========================================== */
+.throwingCardGame {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #536dfe 0%, #7c3aed 100%);
+    font-family: Arial, sans-serif;
+}
+
+.throwingCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.throwingCardBadge {
+    padding: 10px 18px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.throwingCardTimeBadge {
+    background: rgba(239, 68, 68, 0.72);
+}
+
+.throwingCardScoreBadge {
+    background: rgba(37, 99, 235, 0.72);
+}
+
+.throwingCardRewardBadge {
+    background: rgba(34, 197, 94, 0.72);
+}
+
+.throwingCardStage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.throwingCardStartBtn {
+    padding: 20px 60px;
+    border: none;
+    border-radius: 15px;
+    color: #111827;
+    background: rgba(255, 215, 0, 0.92);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    font-size: 32px;
+    font-weight: 900;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 100;
+}
+
+.throwingCardStartBtn:hover {
+    transform: translateY(-2px);
+}
+
+.throwingCardObject {
+    border: 0;
+    background: transparent;
+    font-size: 160px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    animation: throwingCardBounce 2s infinite ease-in-out;
+    transition: transform 0.1s;
+}
+
+.throwingCardObject:disabled {
+    cursor: not-allowed;
+}
+
+.throwingCardObjectPressed {
+    transform: scale(0.95);
+}
+
+@keyframes throwingCardBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.throwingCardDeck {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 245px;
+    padding-bottom: 20px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.throwingToolCard {
+    margin: 0 -45px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    opacity: 1;
+    transform-origin: bottom center;
+    transition: transform 0.22s ease-out, filter 0.22s ease-out, opacity 0.3s;
+}
+
+.throwingToolCard:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.throwingToolCardSelected {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 0, 1));
+}
+
+.throwingToolCardHovered:not(.throwingToolCardSelected) {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.6));
+}
+
+.throwingToolImage {
+    width: auto;
+    height: 210px;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+.throwingCardGameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    width: min(420px, 82vw);
+    padding: 36px;
+    border-radius: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.94);
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.throwingCardGameOver h1 {
+    margin-bottom: 18px;
+    font-size: 44px;
+}
+
+.throwingCardGameOver p {
+    margin-bottom: 14px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.throwingCardGameOver button {
+    margin-top: 10px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    color: #111827;
+    background: #facc15;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 900;
+}
